@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100f1d">
+<title>NK AI Studio</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#100f1d;
+ color:white;
+}
+header{
+ padding:22px;
+ background:#1c1933;
+ border-bottom:1px solid #393450;
+}
+header h2{margin:0;color:#c5a7ff}
+header p{color:#aaa4c2;font-size:13px}
+main{max-width:650px;margin:auto;padding:18px}
+.tabs{display:flex;gap:10px}
+button{
+ cursor:pointer;
+}
+.tabs button{
+ flex:1;padding:15px 5px;
+ border:1px solid #50446f;
+ border-radius:12px;
+ color:white;background:#292440;
+ font-size:15px;
+}
+.tabs button.active{background:#7047c8}
+.panel{
+ background:#201d34;
+ border:1px solid #393450;
+ border-radius:15px;
+ padding:17px;margin-top:18px;
+}
+textarea,select{
+ width:100%;padding:13px;
+ border:1px solid #51496d;
+ border-radius:9px;
+ background:#151326;color:white;
+ margin:10px 0;font-size:15px;
+}
+textarea{min-height:110px}
+.generate{
+ width:100%;padding:15px;
+ border:0;border-radius:10px;
+ background:#8b5cf6;color:white;
+ font-size:16px;font-weight:bold;
+}
+.note{color:#aaa4c2;font-size:12px}
+footer{text-align:center;color:#8e88a5;padding:25px}
+</style>
+</head>
+
+<body>
+<header>
+ <h2>✨ NK AI Studio</h2>
+ <p>Your Personal AI Creation Platform</p>
+</header>
+
+<main>
+ <h3>Create with AI</h3>
+ <p class="note">Turn your imagination into images and videos.</p>
+
+ <div class="tabs">
+  <button id="imageTab" class="active"
+  onclick="setMode('image')">🖼️ Image</button>
+
+  <button id="videoTab"
+  onclick="setMode('video')">🎬 Video</button>
+ </div>
+
+ <div class="panel">
+  <h3 id="heading">AI Image Generator</h3>
+
+  <label>Your Prompt</label>
+  <textarea id="prompt"
+  placeholder="Describe what you want to create..."></textarea>
+
+  <label>Style</label>
+  <select id="style">
+   <option>3D Cartoon</option>
+   <option>Realistic</option>
+   <option>Cinematic</option>
+   <option>Anime</option>
+   <option>Bollywood Action</option>
+  </select>
+
+  <label>Quality</label>
+  <select id="quality">
+   <option>Standard</option>
+   <option>High</option>
+  </select>
+
+  <button class="generate" onclick="generate()">
+   ✨ Generate
+  </button>
+
+  <div id="result">
+   Your creation will appear here.
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>📁 My Creations</h3>
+  <p class="note">Your generated content will appear here.</p>
+ </div>
+</main>
+
+<footer>NK AI Studio © 2026</footer>
+
+<script>
+let mode="image";
+
+function setMode(type){
+ mode=type;
+
+ document.getElementById("imageTab")
+ .classList.toggle("active",type==="image");
+
+ document.getElementById("videoTab")
+ .classList.toggle("active",type==="video");
+
+ document.getElementById("heading").textContent=
+ type==="image"?"AI Image Generator":"AI Video Generator";
+
+ document.getElementById("result").textContent=
+ "Enter your prompt to get started.";
+}
+
+function generate(){
+ const prompt=document.getElementById("prompt").value.trim();
+
+ if(!prompt){
+  alert("Please enter your prompt!");
+  return;
+ }
+
+ document.getElementById("result").textContent=
+ "AI API will be connected in the next step.";
+}
+</script>
+</body>
+</html>
